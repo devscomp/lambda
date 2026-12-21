@@ -9,18 +9,11 @@ function randomStr () {
 }
 
 function upperFirst(inputs) {
+  if (_.isArray(inputs)) return inputs.map(upperFirst);
+  if (!_.isPlainObject(inputs)) return inputs;
+
   return _.transform(inputs, function(result, value, key) {
-    if (_.isArray(value)) {
-      const arr = [];
-      for (const item of value) {
-        arr.push(upperFirst(item));
-      }
-      result[_.upperFirst(key)] = arr;
-    } else if (_.isObject(value)) {
-      result[_.upperFirst(key)] = upperFirst(value);
-    } else {
-      result[_.upperFirst(key)] = value;
-    }
+    result[_.upperFirst(key)] = upperFirst(value);
   }, {});
 }
 
